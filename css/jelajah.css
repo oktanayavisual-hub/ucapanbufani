@@ -23,6 +23,8 @@ h2.judul-bagian { font: 600 34px/1.1 "Lora"; margin-top: 10px; letter-spacing: -
 .sampul .potret img { width: 100%; height: 100%; object-fit: cover; filter: sepia(.12); }
 .sampul .potret.utuh { background: transparent; }
 .sampul .potret.utuh img { object-fit: contain; }
+.sampul .potret.melebur { background: transparent; }
+.sampul .potret.melebur img { object-fit: contain; object-position: 50% 100%; mix-blend-mode: multiply; }
 .sampul .potret.lembut img { filter: blur(.5px) sepia(.15) contrast(.92) brightness(1.04) saturate(.94); }
 .sampul h1 { font: 600 54px/1 "Lora"; letter-spacing: -.02em; margin-top: 28px; }
 .sampul .sub { font: italic 24px/1.25 "Crimson"; color: var(--soga); margin-top: 12px; }

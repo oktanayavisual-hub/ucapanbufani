@@ -9,6 +9,7 @@
   const D = window.JK_DATA, PETA = window.JK_PETA;
   const PRATINJAU = window.JK_PRATINJAU || null;     // diisi oleh editor (mode pratinjau)
   const S = D.pengaturan || {};
+  const UK = Object.assign({ judulSub: 46, judulCatatan: 30, babJudul: 46, babIsi: 32, babTempat: 19 }, S.ukuran || {});   // ukuran huruf (px, layar 1920x1080)
   const CF = S.crossfade ?? 1.8, DUR = Object.assign({ pembuka: 16, judul: 12, singgah: 7, singgahSingkat: 2.4, bersama: 22, mosaik: 38, penutup: 22 }, S.durasi || {});
   const $ = s => document.querySelector(s);
   const stage = $('#stage');
@@ -224,9 +225,9 @@
           k.innerHTML = `${foto.length ? `<div class="pj-foto">${foto.map(f => `<img src="${esc(f)}" alt="">`).join('')}${b.fotoContoh ? '<div class="foto-contoh">Foto contoh</div>' : ''}</div>` : ''}
             <div class="label">${esc(b.label)}${b.menyusul ? '<span class="menyusul">DATA MENYUSUL</span>' : ''}</div>
             ${besar ? `<div class="pj-besar" style="font-size:${Math.min(108, Math.round(1150 / Math.max(1, besar.length)))}px">${esc(besar)}</div>` : ''}
-            ${daftar(b.judul).length ? `<div class="pj-judul">${baris(b.judul)}</div>` : ''}
-            ${b.isi ? `<div class="pj-isi">${esc(b.isi)}</div>` : ''}
-            ${b.tempat ? `<div class="pj-tempat">${esc(b.tempat)}</div>` : ''}`;
+            ${daftar(b.judul).length ? `<div class="pj-judul" style="font-size:${UK.babJudul}px">${baris(b.judul)}</div>` : ''}
+            ${b.isi ? `<div class="pj-isi" style="font-size:${UK.babIsi}px">${esc(b.isi)}</div>` : ''}
+            ${b.tempat ? `<div class="pj-tempat" style="font-size:${UK.babTempat}px">${esc(b.tempat)}</div>` : ''}`;
           a.appendChild(k);
         });
 
@@ -428,19 +429,24 @@
           <img src="assets/img/logo.png" style="width:74px" alt=""><div class="label" style="color:var(--soga)">${esc(j.label)}</div></div>
         <div class="abs kolom-judul" style="left:142px;top:0;bottom:0;width:900px;display:flex;flex-direction:column;justify-content:center;padding-top:120px">
           <div class="serif judul-besar" style="font-size:${fs}px;font-weight:600;letter-spacing:-.02em;line-height:.98">${judulHTML}</div>
-          <div class="miring sub" style="font-size:46px;color:var(--soga);margin-top:44px;padding-left:8px">${esc(j.sub)}</div>
-          <div class="catatan" style="width:560px;margin-top:34px;padding-left:8px"><div class="garis"></div>
-            <div style="margin-top:22px;font-size:22px;color:var(--redup);line-height:1.5">${esc(j.catatan)}</div></div></div>
-        <div class="abs bingkai" style="right:150px;top:110px;width:640px;height:860px;background:${j.fotoUtuh ? 'transparent' : '#D9CFC2'};overflow:hidden">
-          <img src="${esc(j.potret)}" alt="Foto Pdt. Fani" style="width:100%;height:100%;object-fit:${j.fotoUtuh ? 'contain' : 'cover'};object-position:${posisiFoto(j)}"></div>`;
+          <div class="miring sub" style="font-size:${UK.judulSub}px;color:var(--soga);margin-top:44px;padding-left:8px">${esc(j.sub)}</div>
+          <div class="catatan" style="width:${Math.round(Math.max(560, UK.judulCatatan * 25))}px;margin-top:34px;padding-left:8px"><div class="garis" style="width:560px"></div>
+            <div style="margin-top:22px;font-size:${UK.judulCatatan}px;color:var(--redup);line-height:1.45">${esc(j.catatan)}</div></div></div>
+        ${j.fotoMelebur
+          ? (() => { const L = Object.assign({ x: 0.5, ukuran: 1, turun: 0 }, j.lebur || {}), h = 93 * L.ukuran;   // mode lebur: menempel di dasar layar
+              return `<div class="abs bingkai melebur" style="right:90px;top:0;bottom:0;width:840px;overflow:hidden">
+               <img src="${esc(j.potret)}" alt="Foto Pdt. Fani" style="position:absolute;left:0;width:100%;height:${h.toFixed(1)}%;bottom:${(-L.turun * h).toFixed(1)}%;object-fit:contain;object-position:${Math.round(L.x * 100)}% 100%;mix-blend-mode:multiply"></div>`; })()
+          : `<div class="abs bingkai" style="right:150px;top:110px;width:640px;height:860px;background:${j.fotoUtuh ? 'transparent' : '#D9CFC2'};overflow:hidden">
+               <img src="${esc(j.potret)}" alt="Foto Pdt. Fani" style="width:100%;height:100%;object-fit:${j.fotoUtuh ? 'contain' : 'cover'};object-position:${posisiFoto(j)}"></div>`}`;
       return a;
     },
     mulai(a) {
       munculkan(a.querySelector('.blok-logo'), 0.5);
       anim(a.querySelector('.judul-besar'), [{ opacity: 0, transform: 'translateY(40px)', letterSpacing: '.04em' }, { opacity: 1, transform: 'none', letterSpacing: '-.02em' }], 2.4, 0.9);
       munculkan(a.querySelector('.sub'), 2.6); munculkan(a.querySelector('.catatan'), 3.4);
-      anim(a.querySelector('.bingkai'), [{ opacity: 0 }, { opacity: 1 }], 2.2, 0.3);
-      anim(a.querySelector('.bingkai img'), [{ filter: 'blur(22px) sepia(.4)', transform: 'scale(1.06)' }, { filter: D.judul.fotoLembut ? FILTER_LEMBUT : 'blur(0) sepia(.15)', transform: 'scale(1)' }], 6, 0.3, 'cubic-bezier(.2,0,.1,1)');
+      // mode lebur: jangan animasikan opacity bingkai (itu membuat grup terpisah sehingga putih tidak bisa melebur)
+      anim(a.querySelector(D.judul.fotoMelebur ? '.bingkai img' : '.bingkai'), [{ opacity: 0 }, { opacity: 1 }], 2.2, 0.3);
+      anim(a.querySelector('.bingkai img'), [{ filter: 'blur(22px) sepia(.4)', transform: 'scale(1.06)' }, { filter: D.judul.fotoMelebur ? (D.judul.fotoLembut ? 'blur(.7px) saturate(.94)' : 'blur(0)') : D.judul.fotoLembut ? FILTER_LEMBUT : 'blur(0) sepia(.15)', transform: 'scale(1)' }], 6, 0.3, 'cubic-bezier(.2,0,.1,1)');
     }
   });
 
@@ -709,10 +715,10 @@
 
   const fotoLain = [D.judul.potret, D.judul.fotoWajah, ...D.bab.flatMap(b => daftar(b.foto)), ...ucapan.map(mediaUcapan).filter(s => s && !adalahVideo(s))];
   const keg = daftar(D.fotoKegiatan);
-  Promise.all([Promise.all(keg.map(f => muat(fileFoto(f)))), muat(D.judul.potret), muat(D.judul.fotoWajah || D.judul.potret), ...fotoLain.filter(Boolean).map(muat), document.fonts.ready])
-    .then(([imgs, potret, fotoWajah]) => {
+  Promise.all([Promise.all(keg.map(f => muat(fileFoto(f)))), muat(D.judul.potret), muat(D.judul.fotoWajah || D.judul.potret), muat(D.mosaik?.sumber || D.judul.potret), ...fotoLain.filter(Boolean).map(muat), document.fonts.ready])
+    .then(([imgs, potret, fotoWajah, sumberMosaik]) => {
       const ok = []; imgs.forEach((im, i) => { if (im) ok.push({ im, l: typeof keg[i] === 'object' ? keg[i].l : null }); });
-      if (potret) mosaik = new JKMosaik(ok, potret, D.mosaik);
+      if (sumberMosaik || potret) mosaik = new JKMosaik(ok, sumberMosaik || potret, D.mosaik);
       gambarPotret = fotoWajah || potret;
       jalan = true;
       let mulaiDi = 0;

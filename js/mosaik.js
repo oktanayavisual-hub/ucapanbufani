@@ -130,7 +130,7 @@
         ctx.drawImage(this.potretKecil, q.k, q.b, 1, 1, q.tx, q.ty, sel - 1, sel - 1);
       }
       // 3) potret lembut di atas semuanya (memperjelas wajah di akhir)
-      const lembut = 0.22 * smooth(18, 26, t);
+      const lembut = (this.o.lembut ?? 0.3) * smooth(18, 26, t);
       if (lembut > 0) {
         ctx.imageSmoothingEnabled = true; ctx.globalAlpha = lembut;
         ctx.drawImage(this.potretHalus, this.x0, this.y0, this.lebar, this.tinggi);

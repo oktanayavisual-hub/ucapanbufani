@@ -36,18 +36,18 @@ body.tanpa-kursor { cursor: none; }
 
 /* ---- Perjalanan: peta + sosok berjalan ---- */
 .perjalanan svg.pj-peta { position: absolute; left: 0; top: 0; overflow: visible; }
-.pj-latar { position: absolute; left: 0; top: 0; bottom: 0; width: 1150px; pointer-events: none; opacity: 0;
+.pj-latar { position: absolute; left: 0; top: 0; bottom: 0; width: 1200px; pointer-events: none; opacity: 0;
   background: linear-gradient(90deg, rgba(243,237,227,.97) 0, rgba(243,237,227,.93) 52%, rgba(243,237,227,0) 100%); }
-.pj-kartu { position: absolute; left: 140px; top: 50px; bottom: 120px; width: 660px; display: flex; flex-direction: column; justify-content: center; }
+.pj-kartu { position: absolute; left: 130px; top: 40px; bottom: 110px; width: 740px; display: flex; flex-direction: column; justify-content: center; }
 .pj-kartu > * { opacity: 0; }
 .pj-kartu .label { color: var(--soga); }
-.pj-foto { position: relative; width: 600px; height: 340px; margin-bottom: 36px; background: #D9CFC2; overflow: hidden;
+.pj-foto { position: relative; width: 560px; height: 300px; margin-bottom: 28px; background: #D9CFC2; overflow: hidden;
   border: 8px solid #FBF8F3; box-shadow: 0 14px 34px rgba(43,33,26,.18); flex: none; }
 .pj-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .pj-foto .foto-contoh { right: 10px; top: 10px; }
 .pj-besar { font: 600 108px/1 "Lora"; letter-spacing: -.02em; margin-top: 18px; }
 .pj-judul { font: italic 46px/1.15 "Crimson"; color: var(--soga); margin-top: 14px; }
-.pj-isi { font-size: 25px; line-height: 1.45; color: var(--redup); margin-top: 22px; max-width: 610px; }
+.pj-isi { font-size: 32px; line-height: 1.4; color: #5E5247; margin-top: 20px; max-width: 720px; }
 .pj-tempat { font: 600 15px/1.5 "DM Sans"; letter-spacing: .2em; text-transform: uppercase; color: var(--soga); margin-top: 24px; }
 .pj-kartu .menyusul { border-color: rgba(138,90,53,.5); color: var(--soga); }
 .pejalan { position: absolute; left: 0; top: 0; width: 200px; height: 300px; transform-origin: 0 0; pointer-events: none; }
