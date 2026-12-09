@@ -20,7 +20,7 @@
   /* ---------- sampul ---------- */
   html += `<header class="sampul">
     <div class="atas"><img src="assets/img/logo.png" alt=""><div class="label">${esc(J.label)}</div></div>
-    ${J.potret ? `<div class="potret"><img src="${esc(J.potret)}" alt="Foto Pdt. Fani"></div>` : ''}
+    ${J.potret ? `<div class="potret${J.fotoUtuh ? ' utuh' : ''}${J.fotoLembut ? ' lembut' : ''}"><img src="${esc(J.potret)}" alt="Foto Pdt. Fani" style="object-position:${Math.round((J.posisiFoto?.x ?? .5) * 100)}% ${Math.round((J.posisiFoto?.y ?? .3) * 100)}%"></div>` : ''}
     <h1>${esc(J.judul)}</h1>
     <div class="sub">${esc(J.sub)}</div>
     ${J.catatan ? `<p class="catatan">${esc(J.catatan)}</p>` : ''}

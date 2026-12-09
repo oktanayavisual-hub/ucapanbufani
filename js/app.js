@@ -263,7 +263,7 @@
             <g class="kepala">
               <circle cx="${cx}" cy="${cy}" r="${r + 5}" fill="#F3EDE3"/>
               <g clip-path="url(#pjKepala)"><rect x="${cx - r}" y="${cy - r}" width="${2 * r}" height="${2 * r}" fill="#D9CFC2"/>
-                ${im ? `<image href="${esc(D.judul.potret)}" x="${ix.toFixed(1)}" y="${iy.toFixed(1)}" width="${(W * sk).toFixed(1)}" height="${(H * sk).toFixed(1)}"/>` : ''}</g>
+                ${im ? `<image href="${esc(D.judul.fotoWajah || D.judul.potret)}" x="${ix.toFixed(1)}" y="${iy.toFixed(1)}" width="${(W * sk).toFixed(1)}" height="${(H * sk).toFixed(1)}"/>` : ''}</g>
               <circle cx="${cx}" cy="${cy}" r="${r + 5}" fill="none" stroke="#8A5A35" stroke-width="2" opacity=".5"/>
             </g>
             <g class="kilau" stroke="#B88A4E" stroke-width="5" stroke-linecap="round">
@@ -414,6 +414,8 @@
   });
 
   // 2. Judul
+  const posisiFoto = j => `${Math.round((j.posisiFoto?.x ?? 0.5) * 100)}% ${Math.round((j.posisiFoto?.y ?? 0.3) * 100)}%`;
+  const FILTER_LEMBUT = 'blur(.7px) sepia(.15) contrast(.92) brightness(1.04) saturate(.94)';   // menyamarkan detail kulit
   adegan.push({
     id: 'judul', babak: 2, nama: 'Judul', dur: DUR.judul,
     bangun() {
@@ -429,8 +431,8 @@
           <div class="miring sub" style="font-size:46px;color:var(--soga);margin-top:44px;padding-left:8px">${esc(j.sub)}</div>
           <div class="catatan" style="width:560px;margin-top:34px;padding-left:8px"><div class="garis"></div>
             <div style="margin-top:22px;font-size:22px;color:var(--redup);line-height:1.5">${esc(j.catatan)}</div></div></div>
-        <div class="abs bingkai" style="right:150px;top:110px;width:640px;height:860px;background:#D9CFC2;overflow:hidden">
-          <img src="${esc(j.potret)}" alt="Foto Pdt. Fani" style="width:100%;height:100%;object-fit:cover"></div>`;
+        <div class="abs bingkai" style="right:150px;top:110px;width:640px;height:860px;background:${j.fotoUtuh ? 'transparent' : '#D9CFC2'};overflow:hidden">
+          <img src="${esc(j.potret)}" alt="Foto Pdt. Fani" style="width:100%;height:100%;object-fit:${j.fotoUtuh ? 'contain' : 'cover'};object-position:${posisiFoto(j)}"></div>`;
       return a;
     },
     mulai(a) {
@@ -438,7 +440,7 @@
       anim(a.querySelector('.judul-besar'), [{ opacity: 0, transform: 'translateY(40px)', letterSpacing: '.04em' }, { opacity: 1, transform: 'none', letterSpacing: '-.02em' }], 2.4, 0.9);
       munculkan(a.querySelector('.sub'), 2.6); munculkan(a.querySelector('.catatan'), 3.4);
       anim(a.querySelector('.bingkai'), [{ opacity: 0 }, { opacity: 1 }], 2.2, 0.3);
-      anim(a.querySelector('.bingkai img'), [{ filter: 'blur(22px) sepia(.4)', transform: 'scale(1.12)' }, { filter: 'blur(0) sepia(.15)', transform: 'scale(1)' }], 6, 0.3, 'cubic-bezier(.2,0,.1,1)');
+      anim(a.querySelector('.bingkai img'), [{ filter: 'blur(22px) sepia(.4)', transform: 'scale(1.06)' }, { filter: D.judul.fotoLembut ? FILTER_LEMBUT : 'blur(0) sepia(.15)', transform: 'scale(1)' }], 6, 0.3, 'cubic-bezier(.2,0,.1,1)');
     }
   });
 
@@ -705,13 +707,13 @@
   addEventListener('pointerdown', cobaMusik, true);
   if (!PRATINJAU) addEventListener('dblclick', layarPenuh);
 
-  const fotoLain = [D.judul.potret, ...D.bab.flatMap(b => daftar(b.foto)), ...ucapan.map(mediaUcapan).filter(s => s && !adalahVideo(s))];
+  const fotoLain = [D.judul.potret, D.judul.fotoWajah, ...D.bab.flatMap(b => daftar(b.foto)), ...ucapan.map(mediaUcapan).filter(s => s && !adalahVideo(s))];
   const keg = daftar(D.fotoKegiatan);
-  Promise.all([Promise.all(keg.map(f => muat(fileFoto(f)))), muat(D.judul.potret), ...fotoLain.map(muat), document.fonts.ready])
-    .then(([imgs, potret]) => {
+  Promise.all([Promise.all(keg.map(f => muat(fileFoto(f)))), muat(D.judul.potret), muat(D.judul.fotoWajah || D.judul.potret), ...fotoLain.filter(Boolean).map(muat), document.fonts.ready])
+    .then(([imgs, potret, fotoWajah]) => {
       const ok = []; imgs.forEach((im, i) => { if (im) ok.push({ im, l: typeof keg[i] === 'object' ? keg[i].l : null }); });
       if (potret) mosaik = new JKMosaik(ok, potret, D.mosaik);
-      gambarPotret = potret;
+      gambarPotret = fotoWajah || potret;
       jalan = true;
       let mulaiDi = 0;
       if (PRATINJAU) {
