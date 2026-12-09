@@ -23,6 +23,25 @@
 
 <audio id="musik" preload="auto" loop></audio>
 
+<!-- Khusus HP yang dipegang tegak -->
+<div id="putarHP"><div><div class="ikon">⟲</div><p>Putar HP ke posisi mendatar</p><small>lalu ketuk layar untuk layar penuh</small>
+  <a href="jelajah.html">← Kembali ke versi HP</a></div></div>
+
+<script>
+  /* HP diarahkan ke Mode Jelajah (jelajah.html), kecuali dibuka dengan ?tayang=1 atau dari editor. */
+  (function () {
+    var q = location.search, hp = window.matchMedia && matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 600;
+    if (hp && q.indexOf('tayang') < 0 && q.indexOf('pratinjau') < 0) { location.replace('jelajah.html'); return; }
+    if (!hp) return;
+    document.documentElement.classList.add('hp');
+    addEventListener('pointerdown', function () {             // ketuk pertama: layar penuh + kunci mendatar (bila didukung)
+      var el = document.documentElement;
+      if (!document.fullscreenElement && el.requestFullscreen) el.requestFullscreen().then(function () {
+        if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(function () { });
+      }).catch(function () { });
+    }, { once: true });
+  })();
+</script>
 <script src="js/data.js"></script>
 <script src="js/peta.js"></script>
 <script src="js/mosaik.js"></script>

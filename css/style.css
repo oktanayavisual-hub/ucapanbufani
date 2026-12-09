@@ -16,7 +16,7 @@ body { font-family: "DM Sans", sans-serif; color: var(--tinta); -webkit-font-smo
 body.tanpa-kursor { cursor: none; }
 
 #stage {
-  position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px;
+  position: fixed; left: 50%; top: 50%; width: 1920px; height: 1080px;
   transform-origin: 50% 50%; overflow: hidden; background: var(--malam);
 }
 .adegan { position: absolute; inset: 0; overflow: hidden; }
@@ -133,3 +133,14 @@ body.tanpa-kursor { cursor: none; }
 
 /* ---- Mode pratinjau (di dalam editor) ---- */
 .mode-pratinjau #hud { display: none; }
+
+/* ---- HP: minta diputar mendatar ---- */
+#putarHP { display: none; }
+@media (orientation: portrait) {
+  .hp #putarHP { display: flex; position: fixed; inset: 0; z-index: 60; background: var(--malam); color: var(--krem);
+    align-items: center; justify-content: center; text-align: center; font-family: "DM Sans", sans-serif; padding: 30px; }
+  .hp #putarHP .ikon { font-size: 54px; color: var(--emas-muda); }
+  .hp #putarHP p { font: 600 20px/1.3 "DM Sans"; margin-top: 14px; }
+  .hp #putarHP small { display: block; color: var(--krem2); margin-top: 6px; font-size: 14px; }
+  .hp #putarHP a { display: inline-block; margin-top: 30px; color: var(--emas-muda); font-size: 14px; }
+}
