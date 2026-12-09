@@ -1,0 +1,2 @@
+Folder ini untuk video ucapan. Video ditambahkan lewat editor.html (menu Ucapan & doa > Pilih video).
+Format terbaik: .mp4 (H.264).

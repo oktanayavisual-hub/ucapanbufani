@@ -1,0 +1,3 @@
+Folder musik.
+- jejak.mp3 dan kasih-yang-tinggal.mp3 adalah komposisi orisinal yang dibuat khusus untuk tayangan ini; bebas dipakai, termasuk bila rekaman acara diunggah ke YouTube.
+- Lagu lain ditambahkan lewat editor.html (menu Musik). Pakai hanya musik yang boleh dipakai: YouTube Audio Library (Attribution not required), rekaman domain publik (Musopen), atau rekaman pemusik gereja sendiri.

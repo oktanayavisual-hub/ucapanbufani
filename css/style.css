@@ -1,0 +1,135 @@
+/* Jejak Kasih — gaya tayangan (desain 1920x1080, diskalakan otomatis) */
+@font-face { font-family: "Lora"; src: url(../assets/fonts/Lora.woff) format("woff"); font-weight: 400 700; }
+@font-face { font-family: "Lora"; src: url(../assets/fonts/Lora-Italic.woff) format("woff"); font-weight: 400 700; font-style: italic; }
+@font-face { font-family: "Crimson"; src: url(../assets/fonts/CrimsonText-Regular.woff) format("woff"); }
+@font-face { font-family: "Crimson"; src: url(../assets/fonts/CrimsonText-Italic.woff) format("woff"); font-style: italic; }
+@font-face { font-family: "DM Sans"; src: url(../assets/fonts/DMSans.woff) format("woff"); font-weight: 300 800; }
+
+:root {
+  --kertas: #F3EDE3; --kertas2: #E8DECF; --tinta: #2B211A; --soga: #8A5A35; --emas: #B88A4E;
+  --redup: #74675B; --malam: #1B1612; --krem: #F1E7D8; --krem2: #BFAE98; --emas-muda: #D9B98F;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+html, body { width: 100%; height: 100%; background: #000; overflow: hidden; }
+body { font-family: "DM Sans", sans-serif; color: var(--tinta); -webkit-font-smoothing: antialiased; }
+body.tanpa-kursor { cursor: none; }
+
+#stage {
+  position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px;
+  transform-origin: 50% 50%; overflow: hidden; background: var(--malam);
+}
+.adegan { position: absolute; inset: 0; overflow: hidden; }
+.abs { position: absolute; }
+.label { font: 600 17px/1 "DM Sans"; letter-spacing: .28em; text-transform: uppercase; }
+.serif { font-family: "Lora", serif; }
+.miring { font-family: "Crimson", serif; font-style: italic; }
+.garis { height: 1px; background: currentColor; opacity: .35; }
+.kata { display: inline-block; white-space: pre; }
+.foto-contoh { position: absolute; right: 26px; top: 22px; font: 600 12px/1 "DM Sans"; letter-spacing: .2em;
+  color: rgba(255,255,255,.75); background: rgba(0,0,0,.35); padding: 7px 10px; text-transform: uppercase; }
+.terang .foto-contoh { color: var(--redup); background: rgba(255,255,255,.6); }
+
+/* ---- Pembuka & penutup (gelap) ---- */
+.gelap { background: var(--malam); color: var(--krem); }
+.terang { background: var(--kertas); color: var(--tinta); }
+
+/* ---- Perjalanan: peta + sosok berjalan ---- */
+.perjalanan svg.pj-peta { position: absolute; left: 0; top: 0; overflow: visible; }
+.pj-latar { position: absolute; left: 0; top: 0; bottom: 0; width: 1150px; pointer-events: none; opacity: 0;
+  background: linear-gradient(90deg, rgba(243,237,227,.97) 0, rgba(243,237,227,.93) 52%, rgba(243,237,227,0) 100%); }
+.pj-kartu { position: absolute; left: 140px; top: 50px; bottom: 120px; width: 660px; display: flex; flex-direction: column; justify-content: center; }
+.pj-kartu > * { opacity: 0; }
+.pj-kartu .label { color: var(--soga); }
+.pj-foto { position: relative; width: 600px; height: 340px; margin-bottom: 36px; background: #D9CFC2; overflow: hidden;
+  border: 8px solid #FBF8F3; box-shadow: 0 14px 34px rgba(43,33,26,.18); flex: none; }
+.pj-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pj-foto .foto-contoh { right: 10px; top: 10px; }
+.pj-besar { font: 600 108px/1 "Lora"; letter-spacing: -.02em; margin-top: 18px; }
+.pj-judul { font: italic 46px/1.15 "Crimson"; color: var(--soga); margin-top: 14px; }
+.pj-isi { font-size: 25px; line-height: 1.45; color: var(--redup); margin-top: 22px; max-width: 610px; }
+.pj-tempat { font: 600 15px/1.5 "DM Sans"; letter-spacing: .2em; text-transform: uppercase; color: var(--soga); margin-top: 24px; }
+.pj-kartu .menyusul { border-color: rgba(138,90,53,.5); color: var(--soga); }
+.pejalan { position: absolute; left: 0; top: 0; width: 200px; height: 300px; transform-origin: 0 0; pointer-events: none; }
+.pejalan svg { overflow: visible; display: block; }
+.peta-catatan { position: absolute; right: 120px; bottom: 70px; font-size: 18px; color: var(--redup); }
+.kemajuan { position: absolute; left: 150px; right: 150px; bottom: 60px; display: flex; gap: 10px; }
+.kemajuan i { flex: 1; height: 3px; background: rgba(43,33,26,.15); }
+.kemajuan i.on { background: var(--soga); }
+.gelap .kemajuan i { background: rgba(241,231,216,.28); }
+.gelap .kemajuan i.on { background: var(--emas-muda); }
+.menyusul { display: inline-block; margin-left: 14px; padding: 6px 12px; border: 1px solid rgba(241,231,216,.45);
+  font: 600 13px/1 "DM Sans"; letter-spacing: .18em; color: #F1E7D8; vertical-align: middle; }
+
+/* ---- Empat tahun bersama ---- */
+.bersama .kolom-foto { position: absolute; left: 880px; top: 0; bottom: 0; right: 0; display: flex; gap: 28px; overflow: hidden; }
+.bersama .kol { width: 330px; display: flex; flex-direction: column; }
+.bersama .kartu { margin-bottom: 26px; }
+.bersama .kartu div { overflow: hidden; background: #D9CFC2; }
+.bersama .kartu img { width: 100%; height: 100%; object-fit: cover; display: block; filter: sepia(.5) saturate(.75); }
+.bersama .kartu span { display: block; font-size: 18px; color: var(--redup); margin-top: 10px; }
+.bersama .kabut-atas, .bersama .kabut-bawah { position: absolute; left: 860px; right: 0; height: 140px; z-index: 2; }
+.bersama .kabut-atas { top: 0; background: linear-gradient(var(--kertas), rgba(243,237,227,0)); }
+.bersama .kabut-bawah { bottom: 0; background: linear-gradient(rgba(243,237,227,0), var(--kertas)); }
+.angka { position: absolute; left: 150px; bottom: 130px; display: flex; gap: 70px; }
+.angka b { display: block; font: 600 76px/1 "Lora"; }
+.angka span { font-size: 21px; color: var(--redup); }
+
+/* ---- Mosaik ---- */
+.mosaik canvas { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+.mosaik .teks { position: absolute; left: 150px; top: 300px; width: 600px; color: var(--krem); }
+.mosaik .teks .label { color: #A88E70; }
+.mosaik .teks .kalimat { font: italic 66px/1.2 "Crimson"; margin-top: 30px; }
+.mosaik .teks .ket { font-size: 24px; line-height: 1.6; color: var(--krem2); margin-top: 34px; }
+.mosaik .teks b { display: block; font: 600 84px/1 "Lora"; color: var(--emas-muda); margin-top: 56px; }
+.mosaik .teks small { font-size: 21px; color: var(--krem2); }
+
+/* ---- Ucapan ---- */
+.ucapan .atas { position: absolute; left: 150px; right: 150px; top: 86px; display: flex; justify-content: space-between; }
+.ucapan .atas .label:first-child { color: var(--soga); }
+.ucapan .atas .label:last-child { color: var(--redup); }
+.ucapan .garis-atas { position: absolute; left: 150px; right: 150px; top: 132px; }
+.ucapan .foto { position: absolute; overflow: hidden; background: #D9CFC2; }
+.ucapan .foto img { width: 100%; height: 100%; object-fit: cover; display: block; filter: sepia(.15); }
+.ucapan .foto.video { background: #14100C; }
+.ucapan .foto video { width: 100%; height: 100%; object-fit: contain; display: block; }
+.ucapan .kutip { font: 600 150px/.6 "Lora"; color: var(--emas); }
+.ucapan .pesan { font: italic 52px/1.32 "Crimson"; }
+.ucapan .nama { font: 600 30px/1.3 "DM Sans"; margin-top: 46px; }
+.ucapan .ket { font-size: 22px; color: var(--redup); margin-top: 6px; }
+.ucapan .pita { position: absolute; left: 0; right: 0; bottom: 0; height: 104px; background: var(--kertas2); overflow: hidden;
+  display: flex; align-items: center; }
+.ucapan .pita div { white-space: nowrap; font-size: 26px; color: var(--soga); padding-left: 60px; }
+.ucapan .waktu { position: absolute; left: 0; bottom: 104px; height: 4px; background: var(--soga); width: 0; }
+.ucapan .tiga { position: absolute; left: 150px; right: 150px; top: 210px; bottom: 190px; display: grid;
+  grid-template-columns: repeat(3, 1fr); gap: 34px; }
+.ucapan .tiga article { background: #FFFDF9; border-top: 6px solid var(--emas); padding: 58px 50px; display: flex;
+  flex-direction: column; justify-content: space-between; }
+.ucapan .tiga .pesan { font-size: 40px; }
+.ucapan .tiga .nama { font-size: 26px; }
+
+/* ---- Penutup ---- */
+.penutup img.latar { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .14; filter: sepia(.6); }
+.penutup .tengah { position: absolute; left: 200px; right: 200px; top: 220px; text-align: center; color: var(--krem); }
+.penutup .ayat { font: italic 46px/1.3 "Crimson"; color: var(--emas-muda); }
+.penutup .label { font-size: 15px; color: #A88E70; margin-top: 22px; }
+.penutup h2 { font: 600 104px/1.08 "Lora"; margin-top: 110px; letter-spacing: -.01em; }
+.penutup .dari { font-size: 26px; color: var(--krem2); margin-top: 60px; }
+.tirai { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+
+/* ---- Panel operator ---- */
+#hud { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 40; display: flex; align-items: center;
+  gap: 10px; padding: 10px 14px; background: rgba(20,16,12,.86); color: #EADBC5; font-size: 13px; transition: opacity .35s;
+  max-width: 96vw; flex-wrap: wrap; }
+#hud.sembunyi { opacity: 0; pointer-events: none; }
+#hud button { background: transparent; color: #EADBC5; border: 1px solid #5A4C40; width: 34px; height: 30px; cursor: pointer; }
+#hud button:hover { border-color: #D9B98F; }
+#hInfo { min-width: 220px; padding: 0 8px; }
+#hBabak { display: flex; gap: 4px; }
+#hBabak button { width: auto; padding: 0 9px; font-size: 12px; }
+#hBabak button.on { background: #D9B98F; color: #1B1612; border-color: #D9B98F; }
+#hBar { width: 100%; height: 2px; background: #3A3029; }
+#hBar span { display: block; height: 100%; width: 0; background: #D9B98F; }
+
+/* ---- Mode pratinjau (di dalam editor) ---- */
+.mode-pratinjau #hud { display: none; }
