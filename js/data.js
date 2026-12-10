@@ -16,7 +16,10 @@ window.JK_DATA = {
       "singgahSingkat": 2.4
     },
     "ukuran": {
-      "judulSub": 54,
+      "judulLogo": 180,
+      "judulLabel": 42,
+      "judulBesar": 85,
+      "judulSub": 71,
       "judulCatatan": 37,
       "babJudul": 50,
       "babIsi": 36,
@@ -47,7 +50,7 @@ window.JK_DATA = {
     "fotoWajah": "",
     "lebur": {
       "x": 0.92,
-      "ukuran": 1.31,
+      "ukuran": 0.95,
       "turun": 0
     }
   },
@@ -56,11 +59,10 @@ window.JK_DATA = {
       "label": "Bab 01 · Masa pendidikan",
       "besar": "Awal",
       "judul": [
-        "Sebelum ada mimbar,",
-        "ada panggilan."
+        "Sebelum ada mimbar, ada panggilan."
       ],
-      "isi": "Masa pendidikan awal. Data menyusul.",
-      "tempat": "Lokasi dan tahun menyusul",
+      "isi": "Masa pendidikan awal : Loremipsum dollor sitamet (data menyusul)",
+      "tempat": "",
       "foto": [
         "assets/img/bab/bab1.jpg"
       ],
@@ -79,11 +81,10 @@ window.JK_DATA = {
       "label": "Bab 02 · Vikariat",
       "besar": "Vikariat",
       "judul": [
-        "Belajar hadir",
-        "di banyak tempat."
+        "Belajar hadir di banyak tempat."
       ],
       "isi": "Pdt. Fani menjalani masa vikariat di GKJW Jemaat Mojowarno, Rungkut, YBPK Tempursari (nonparokial), serta GKJW Jemaat Wonorejo Bantur.",
-      "tempat": "Mojowarno · Rungkut · YBPK Tempursari · Wonorejo Bantur",
+      "tempat": "",
       "foto": [
         "assets/img/bab/bab2.jpg"
       ],
@@ -119,11 +120,10 @@ window.JK_DATA = {
       "label": "Bab 03 · Penahbisan",
       "besar": "2016",
       "judul": [
-        "Panggilan itu",
-        "diteguhkan."
+        "Panggilan itu diteguhkan."
       ],
       "isi": "Pada 26 Juni 2016, Pdt. Fani ditahbiskan menjadi pendeta di GKJW Jemaat Purwoharjo.",
-      "tempat": "GKJW Jemaat Purwoharjo · 26 Juni 2016",
+      "tempat": "",
       "foto": [
         "assets/img/bab/bab3.jpg"
       ],
@@ -140,13 +140,12 @@ window.JK_DATA = {
     },
     {
       "label": "Bab 04 · Penempatan pertama",
-      "besar": "Donorejo",
+      "besar": "Donorojo",
       "judul": [
-        "Tempat pertama.",
-        "Tanggung jawab nyata."
+        "Tempat pertama. Tanggung jawab nyata."
       ],
-      "isi": "GKJW Jemaat Donorejo menjadi penempatan pertama Pdt. Fani.",
-      "tempat": "GKJW Jemaat Donorejo",
+      "isi": "GKJW Jemaat Donorojo menjadi penempatan pertama Pdt. Fani.",
+      "tempat": "",
       "foto": [
         "assets/img/bab/bab4.jpg"
       ],
@@ -165,11 +164,10 @@ window.JK_DATA = {
       "label": "Bab 05 · Tugas studi S2",
       "besar": "2018",
       "judul": [
-        "Kembali belajar.",
-        "Kembali bertumbuh."
+        "Kembali belajar. Kembali bertumbuh."
       ],
       "isi": "Sepanjang 2018–2022, Pdt. Fani menjalani tugas studi S2.",
-      "tempat": "Tugas studi S2 · 2018–2022",
+      "tempat": "",
       "foto": [
         "assets/img/bab/bab5.jpg"
       ],
@@ -180,11 +178,10 @@ window.JK_DATA = {
       "label": "Bab 06 · GKJW Jemaat Mulyosari",
       "besar": "2022",
       "judul": [
-        "Empat tahun",
-        "berjalan bersama."
+        "Empat tahun berjalan bersama."
       ],
-      "isi": "Dari 2022 hingga 2026, Pdt. Fani melayani bersama GKJW Jemaat Mulyosari.",
-      "tempat": "GKJW Jemaat Mulyosari · 2022–2026",
+      "isi": "Dari 2022 hingga 2026, Pdt. Fani melayani di GKJW Jemaat Mulyosari.",
+      "tempat": "",
       "foto": [
         "assets/img/bab/bab6.jpg"
       ],

@@ -9,7 +9,7 @@
   const D = window.JK_DATA, PETA = window.JK_PETA;
   const PRATINJAU = window.JK_PRATINJAU || null;     // diisi oleh editor (mode pratinjau)
   const S = D.pengaturan || {};
-  const UK = Object.assign({ judulSub: 46, judulCatatan: 30, babJudul: 46, babIsi: 32, babTempat: 19 }, S.ukuran || {});   // ukuran huruf (px, layar 1920x1080)
+  const UK = Object.assign({ judulLogo: 180, judulLabel: 42, judulBesar: 85, judulSub: 46, judulCatatan: 30, babJudul: 46, babIsi: 32, babTempat: 19 }, S.ukuran || {});   // ukuran huruf (px, layar 1920x1080)
   const CF = S.crossfade ?? 1.8, DUR = Object.assign({ pembuka: 16, judul: 12, singgah: 7, singgahSingkat: 2.4, bersama: 22, mosaik: 38, penutup: 22 }, S.durasi || {});
   const $ = s => document.querySelector(s);
   const stage = $('#stage');
@@ -118,7 +118,7 @@
   const halus = u => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
   const pantul = u => { const c = 1.9; return 1 + (c + 1) * Math.pow(u - 1, 3) + c * Math.pow(u - 1, 2); };   // muncul sedikit memantul
   const lerp = (a, b, u) => a + (b - a) * u;
-  let gambarPotret = null;                      // diisi setelah foto dimuat
+  let gambarPotret = null, gambarJudul = null;                      // diisi setelah foto dimuat
   const WAJAH = Object.assign({ x: 0.5, y: 0.38, ukuran: 0.52 }, D.judul?.wajah || {});
 
   function susunPerjalanan() {
@@ -424,18 +424,22 @@
       const kata = String(j.judul || '').trim().split(/\s+/).filter(Boolean);
       const judulHTML = kata.length === 2 ? kata.map(esc).join('<br>') : esc(j.judul);
       const terpanjang = Math.max(5, ...kata.map(k => k.length)), total = String(j.judul || '').length;
-      const fs = Math.round(Math.min(200, 1650 / terpanjang, total > 13 ? 2200 / Math.sqrt(total * 18) : 200));
-      a.innerHTML = `<div class="abs blok-logo" style="left:150px;top:150px;display:flex;align-items:center;gap:22px">
-          <img src="assets/img/logo.png" style="width:74px" alt=""><div class="label" style="color:var(--soga)">${esc(j.label)}</div></div>
-        <div class="abs kolom-judul" style="left:142px;top:0;bottom:0;width:900px;display:flex;flex-direction:column;justify-content:center;padding-top:120px">
+      const fs = Math.round(Math.min(200, 1650 / terpanjang, total > 13 ? 2200 / Math.sqrt(total * 18) : 200) * UK.judulBesar / 100);
+      // logo + judul + kalimat disusun dalam satu kolom yang ditengahkan tegak, jadi judul tidak turun saat logo diperbesar
+      a.innerHTML = `<div class="abs kolom-judul" style="left:142px;top:0;bottom:0;width:980px;display:flex;flex-direction:column;justify-content:center">
+          <div class="blok-logo" style="display:flex;align-items:center;gap:${Math.round(UK.judulLogo * 0.2)}px;margin-bottom:${Math.round(30 + UK.judulLogo * 0.15)}px">
+            <img src="assets/img/logo.png" style="width:${UK.judulLogo}px" alt=""><div class="label" style="color:var(--soga);font-size:${UK.judulLabel}px;letter-spacing:.14em;line-height:1.2">${esc(j.label)}</div></div>
           <div class="serif judul-besar" style="font-size:${fs}px;font-weight:600;letter-spacing:-.02em;line-height:.98">${judulHTML}</div>
           <div class="miring sub" style="font-size:${UK.judulSub}px;color:var(--soga);margin-top:44px;padding-left:8px">${esc(j.sub)}</div>
           <div class="catatan" style="width:${Math.round(Math.max(560, UK.judulCatatan * 25))}px;margin-top:34px;padding-left:8px"><div class="garis" style="width:560px"></div>
             <div style="margin-top:22px;font-size:${UK.judulCatatan}px;color:var(--redup);line-height:1.45">${esc(j.catatan)}</div></div></div>
         ${j.fotoMelebur
-          ? (() => { const L = Object.assign({ x: 0.5, ukuran: 1, turun: 0 }, j.lebur || {}), h = 93 * L.ukuran;   // mode lebur: menempel di dasar layar
-              return `<div class="abs bingkai melebur" style="right:90px;top:0;bottom:0;width:840px;overflow:hidden">
-               <img src="${esc(j.potret)}" alt="Foto Pdt. Fani" style="position:absolute;left:0;width:100%;height:${h.toFixed(1)}%;bottom:${(-L.turun * h).toFixed(1)}%;object-fit:contain;object-position:${Math.round(L.x * 100)}% 100%;mix-blend-mode:multiply"></div>`; })()
+          ? (() => {      // mode lebur: foto menempel di dasar layar; posisi dihitung dari ukuran asli foto
+              const L = Object.assign({ x: 0.5, ukuran: 1, turun: 0 }, j.lebur || {});
+              const rasio = gambarJudul ? gambarJudul.naturalWidth / gambarJudul.naturalHeight : 0.8;
+              const h = 1000 * L.ukuran, w = h * rasio, kiri = 620, jangkau = Math.max(260, 1900 - w - kiri), x = kiri + L.x * jangkau;
+              return `<div class="abs bingkai melebur" style="left:0;top:0;right:0;bottom:0;overflow:hidden;pointer-events:none">
+               <img src="${esc(j.potret)}" alt="Foto Pdt. Fani" style="position:absolute;left:${x.toFixed(0)}px;bottom:${(-L.turun * h).toFixed(0)}px;width:${w.toFixed(0)}px;height:${h.toFixed(0)}px;mix-blend-mode:multiply"></div>`; })()
           : `<div class="abs bingkai" style="right:150px;top:110px;width:640px;height:860px;background:${j.fotoUtuh ? 'transparent' : '#D9CFC2'};overflow:hidden">
                <img src="${esc(j.potret)}" alt="Foto Pdt. Fani" style="width:100%;height:100%;object-fit:${j.fotoUtuh ? 'contain' : 'cover'};object-position:${posisiFoto(j)}"></div>`}`;
       return a;
@@ -719,7 +723,7 @@
     .then(([imgs, potret, fotoWajah, sumberMosaik]) => {
       const ok = []; imgs.forEach((im, i) => { if (im) ok.push({ im, l: typeof keg[i] === 'object' ? keg[i].l : null }); });
       if (sumberMosaik || potret) mosaik = new JKMosaik(ok, sumberMosaik || potret, D.mosaik);
-      gambarPotret = fotoWajah || potret;
+      gambarPotret = fotoWajah || potret; gambarJudul = potret;
       jalan = true;
       let mulaiDi = 0;
       if (PRATINJAU) {
